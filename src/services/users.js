@@ -10,7 +10,7 @@ export async function ensureUserProfile(user, name) {
             name: name ?? user.displayName ?? '',
             email: user.email,
             role: 'student',
-            createAt: serverTimestamp(),            
+            createdAt: serverTimestamp(),            
         })
     } else if (name && !snap.data().name) {
         await updateDoc(ref, { name })

@@ -15,7 +15,7 @@ function AdminPage() {
     if (loading) return <Loading />
     return (
         <section>
-            <h2 classname="section-title">Shop applications</h2>
+            <h2 className="section-title">Shop applications</h2>
             {message && <p role="status">{message}</p>}
             {pending.length === 0 && <p className="muted">No applications waiting.</p>}
             <ul className="order-list">

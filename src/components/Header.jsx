@@ -14,7 +14,7 @@ function Header() {
 
   return (
   <header className="header">
-    <h1 className="logo">CampusEats</h1>
+    <NavLink to="/" className="logo-link"><h1 className="logo">CampusEats</h1></NavLink>
     <nav className="nav">
       { role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
       { role === 'admin' && <NavLink to="/admin">Admin</NavLink>}

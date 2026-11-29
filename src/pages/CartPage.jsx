@@ -32,7 +32,7 @@ function CartPage() {
     <div>
       <h2 className="section-title">Your Cart</h2>
       {error && (
-        <p classname="field-error" role="alert">{error}</p>
+        <p className="field-error" role="alert">{error}</p>
       )}
     <div className="cart-layout">
       <div className="card">

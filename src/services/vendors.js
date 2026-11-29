@@ -67,7 +67,7 @@ export async function addMenuItem(vendorId, item) {
 export const setItemAvailable = (vendorId, itemId, available) =>
     updateDoc(doc(db, 'vendors', vendorId, 'menu', itemId), { available })
 
-export const deleteMenuItem = (vendorId, itemId, available) =>
+export const deleteMenuItem = (vendorId, itemId) =>
     deleteDoc(doc(db, 'vendors', vendorId, 'menu', itemId))
 
 //one-off: copy public/api.vendors.json into Firestore. Batch writes all or nothing
