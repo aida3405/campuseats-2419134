@@ -15,7 +15,7 @@ function VendorOrders({ ownerUid }) {
                     return (
                         <li key={order.id} className="cart-line">
                             <p className="cart-name">{order.studentName} · {order.pickupTime}</p>
-                            <p className="muted">{order.items.map((i) => `${i.qty}× $ {i.name}`).join(', ')}</p>
+                            <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
                             <p className="tag">{order.status}</p>
                             {next && <button className="btn btn-small" onClick={() =>
                                 updateOrderStatus(order.id, next)}>Mark {next}</button>}
