@@ -22,5 +22,5 @@ function MenuItemCard({ item }) {
     </article>
   )
 }
- 
+
 export default memo(MenuItemCard)
