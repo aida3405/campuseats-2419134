@@ -1,5 +1,6 @@
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import { CartContext } from './cart-context.js'
+import { useCallback, useMemo } from 'react'
 
 export function CartProvider ({children}) {
     //cart n orders survive refresh using useLocalStorage
@@ -12,52 +13,42 @@ export function CartProvider ({children}) {
     const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
     //add item or increment quantity if already exist
-    const addToCart = (product) => {
-      setCart((prevCart) => {
-        const existingIndex = prevCart.findIndex((line) => line.item.id === product.id)
-        if (existingIndex !== -1) {
-          return prevCart.map((line, index) =>
-            index === existingIndex ? { ...line, qty: line.qty + 1 } : line)
+    const addToCart = useCallback((item) => {
+      setCart((prev) => {
+        const existing = prev.find((line) => line.item.id === item.id)
+        if (existing) {
+          return prev.map((line) =>
+            (line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line))
         }
-        return [...prevCart, { item: product, qty: 1 }]
+        return [...prev, { item, qty: 1 }]
       }) // new item is added to the cart array
-    }
+    }, [setCart])
 
     //change quantity of specific item
-    const changeQty = (itemId, delta) => {
-        setCart((prevCart) => {
-        return prevCart
-          .map((line) => {
-            if (line.item.id === itemId) {
-              const newQty = line.qty + delta
-              return newQty > 0 ? { ...line, qty: newQty } : null
-            }
-            return line
-          })
-          .filter(Boolean) //remove items with qty <= 0
-      })
-    }
+    const changeQty = useCallback((itemId, delta) => {
+        setCart((prev) => prev
+          .map((line) => (line.item.id === itemId ? { ...line, qty: line.qty + delta } : line))
+          .filter((line) => line.qty > 0)) //remove items with qty <= 0
+    }, [setCart])
 
     //remove item completely from cart
-    const removeFromCart = (itemId) => {
-        setCart((prevCart) => prevCart.filter((line) => line.item.id !== itemId))
-    }
+    const removeFromCart = useCallback((itemId) => {
+        setCart((prev) => prev.filter((line) => line.item.id !== itemId))
+    }, [setCart])
 
-    const clearCart = () => {
+    const clearCart = useCallback(() => {
       setCart([])
-    }
+    }, [setCart])
+
+    const value = useMemo(() => {
+      const count = cart.reduce((sum, line) => sum + line.qty, 0)
+      const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+      return { cart, count, total, addToCart, changeQty, removeFromCart, clearCart}
+    }, [cart, addToCart, changeQty, removeFromCart, clearCart])
 
     return (
       <CartContext.Provider
-      value = {{
-        cart,
-        count,
-        total,
-        addToCart,
-        changeQty,
-        removeFromCart,
-        clearCart,
-      }}>
+      value = {value}>
         { children }
       </CartContext.Provider>
     )
