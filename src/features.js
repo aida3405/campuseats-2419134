@@ -1,5 +1,5 @@
 export function filterByMaxSpice(items, maxSpice) {
-    if (maxSpice === '' || maxSpice == null | maxSpice === 'any') {
+    if (maxSpice === '' || maxSpice == null || maxSpice === 'any') {
         return [...items]
     }
     const limit = Number(maxSpice)
