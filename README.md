@@ -1,3 +1,6 @@
+## Live URL
+https://campuseats-2419134.web.app/
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
@@ -18,6 +21,3 @@ If you are developing a production application, we recommend using TypeScript wi
 # Credit vendors:
 Vendors 2 : 2414362
 Vendors 3 : 2416264
-
-## Live
-https://campuseats-2419134.web.app/
