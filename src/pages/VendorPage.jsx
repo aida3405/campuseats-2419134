@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router'
+import { useParams, useSearchParams, Link } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import { useAuth } from '../hooks/useAuth.js'
 
-function SavedSpiceSlider({ uid, maxSpice, onChangeMaxSpice }) {
+function SavedSpiceSlider({ uid, maxSpice, urlMaxSpice, onChangeMaxSpice }) {
     const [savedSpice, setSavedSpice] = useLocalStorage(`ce-spice-${uid}`, maxSpice)
 
     useEffect(() => {
-        onChangeMaxSpice(Number(savedSpice ?? 3))
-    }, [savedSpice, onChangeMaxSpice])
+        if (urlMaxSpice !== null) {
+            onChangeMaxSpice(urlMaxSpice)
+        } else {
+            onChangeMaxSpice(Number(savedSpice ?? 3))
+        }
+    }, [savedSpice, urlMaxSpice, onChangeMaxSpice])
 
     function handleChange(e) {
         const next = Number(e.target.value)
@@ -27,15 +31,41 @@ function SavedSpiceSlider({ uid, maxSpice, onChangeMaxSpice }) {
 
 export default function VendorPage() {
     const { id } = useParams()
+    const [searchParams, setSearchParams] = useSearchParams()
     const { user } = useAuth()
+
+    const maxSpiceParam = searchParams.get('maxSpice')
+    const parsed = maxSpiceParam !== null ? Number(maxSpiceParam) : NaN
+    const urlMaxSpice = !Number.isNaN(parsed)
+        ? Math.min(3, Math.max(0, parsed))
+        : null
+
     //const [maxSpice, setMaxSpice] = useLocalStorage('campuseats-max-spice', 3)
     //login in
-    const [userMaxSpice, setUserMaxSpice] = useState(3)
+    const [userMaxSpice, setUserMaxSpice] = useState(urlMaxSpice ?? 3)
     //initial state set 3
-    const [guestMaxSpice, setGuestMaxSpice] = useState(3)
+    const [guestMaxSpice, setGuestMaxSpice] = useState(urlMaxSpice ?? 3)
+
+    useEffect(() => {
+        if (urlMaxSpice !== null) {
+            setGuestMaxSpice(urlMaxSpice)
+        }
+    }, [urlMaxSpice])
     
     const activeMaxSpice = user ? userMaxSpice : guestMaxSpice
     const { vendor, menu, loading, error } = useVendor(id, activeMaxSpice)
+
+    function handleSpiceChange(next) {
+        if (searchParams.has('maxSpice')) {
+            const nextParams = new URLSearchParams(searchParams)
+            nextParams.delete('maxSpice')
+            setSearchParams(nextParams, { replace: true })
+        } if (user) {
+            setUserMaxSpice(next)
+        } else {
+            setGuestMaxSpice(next)
+        }
+    }
 
     if (loading) return <Loading />
     if (error) {
@@ -73,6 +103,7 @@ export default function VendorPage() {
                     <SavedSpiceSlider
                         uid={user.uid}
                         maxSpice={activeMaxSpice}
+                        urlMaxSpice={urlMaxSpice}
                         onChangeMaxSpice={setUserMaxSpice}
                         />
                 ) : (
@@ -82,7 +113,7 @@ export default function VendorPage() {
                 min = "0"
                 max = "3"
                 value = {guestMaxSpice}
-                onChange = {(e) => setGuestMaxSpice(Number(e.target.value))}
+                onChange = {(e) => handleSpiceChange(Number(e.target.value))}
                 style={{ display: 'block', width: '100%', maxWidth: '300px', marginTop: '0.5rem' }}
                 />
                 )}
