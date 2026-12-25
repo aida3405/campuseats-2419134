@@ -1,5 +1,5 @@
 export function registerSW() {
-    if (!import.meta.envPROD || !('serviceWorker' in navigator)) return
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
 
     window.addEventListener('load', () => {
         navigator.serviceWorker

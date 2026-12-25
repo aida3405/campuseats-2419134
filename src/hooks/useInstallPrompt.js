@@ -9,16 +9,16 @@ export function useInstallPrompt() {
             setDeferredPrompt(event)
         }
 
-        const handdleAppInstalled = () => {
+        const handleAppInstalled = () => {
             setDeferredPrompt(null)
         }
 
         window.addEventListener('beforeinstallprompt', handleBeforeInstall)
-        window.addEventListener('appinstalled', handdleAppInstalled)
+        window.addEventListener('appinstalled', handleAppInstalled)
         
         return () => {
             window.removeEventListener('beforeinstallprompt', handleBeforeInstall)
-            windor.removeEventListener('appinstalled', handdleAppInstalled)
+            window.removeEventListener('appinstalled', handleAppInstalled)
         }
     }, [])
 

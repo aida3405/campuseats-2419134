@@ -1,4 +1,4 @@
-const CACHE = 'campuseats-v1'
+const CACHE = 'campuseats-v2'
 const APP_SHELL = [
     '/',
     '/index.html',
@@ -6,7 +6,7 @@ const APP_SHELL = [
     '/icons/pwa-192x192.png',
     '/icons/pwa-512x512.png',
     '/icons/maskable-512x512.png',
-    'icons/apple-touch-icon.png',
+    '/icons/apple-touch-icon.png',
 ]
 
 // helper: extract vite's hashed /assets/.. URLs from index.html
@@ -42,7 +42,7 @@ self.addEventListener('activate', (event) => {
         caches
             .keys()
             .then((keys) =>
-            Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
+                Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
             )
             .then(() => self.clients.claim())
     )
@@ -57,8 +57,11 @@ self.addEventListener('fetch', (event) => {
     if (url.origin !== self.location.origin) return
     if (url.pathname.startsWith('/__/')) return
 
+    const isHtmlRequest = 
+        request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text.html')
+
     //pages (navigation requests): network first, cached index.html fallback
-    if (request.mode === 'navigate') {
+    if (isHtmlRequest) {
         event.respondWith(
             fetch(request)
                 .then((response) => {
@@ -68,7 +71,10 @@ self.addEventListener('fetch', (event) => {
                     }
                     return response
                 })
-                .catch(() => caches.match('index.html', { ignoreVary: true }))
+                .catch(async () => {
+                    const cached = await caches.match('/index.html', { ignoreVary: true })
+                    return cached || Response.error()
+                }),
         )
         return
     }
@@ -78,13 +84,15 @@ self.addEventListener('fetch', (event) => {
         caches.match(request, { ignoreVary: true }).then((cached) => {
             if (cached) return cached
 
-            return fetch(request).then((response) => {
-                if(response && response.ok) {
-                    const copy = response.clone()
-                    caches.open(CACHE).then((cache) => cache.put(request, copy))
-                }
-                return response
-            })
-        })
+            return fetch(request)
+                .then((response) => {
+                    if(response && response.ok) {
+                        const copy = response.clone()
+                        caches.open(CACHE).then((cache) => cache.put(request, copy))
+                    }
+                    return response
+                })
+                .catch(() => Response.error())
+        }),
     )
 })
