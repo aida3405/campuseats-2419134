@@ -12,7 +12,8 @@ function MenuItemCard({ item }) {
       <p className="muted">{item.description}</p>
       {item.spiceLevel > 0 && (
         <span className="spice-level" aria-label={`Spice level: ${item.spiceLevel}`}>
-          🌶️ Spicy x{item.spiceLevel}
+          <img src="/chilli.svg" alt="" className="spice-icon" width="16" height="16" />
+          Spicy x{item.spiceLevel}
         </span>
       )}
       <p className="price">RM {item.price.toFixed(2)}</p>

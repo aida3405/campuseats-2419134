@@ -97,6 +97,7 @@ export default function VendorPage() {
 
             <div className="filter-container" style={{ margin: '1rem 0' }}>
                 <label htmlFor="spiceRange">
+                    <img src="/chilli.svg" alt="" className="spice-icon" width="16" height="16" />
                     Max Spice Level: <strong>{activeMaxSpice}</strong>
                 </label>
                 {user ? (

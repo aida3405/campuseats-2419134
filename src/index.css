@@ -137,3 +137,22 @@ a.card:hover { border-color: var(--green-light); }
   .nav { flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.95rem; }
   .container { padding: 1rem; }
 }
+
+/* Week 10: service worker messages */
+.toast {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+  display: flex; align-items: center; gap: 0.75rem;
+  background: #12302d; color: #fff; padding: 0.75rem 1rem;
+  border-radius: var(--radius); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+.toast button { background: #e8a33d; color: #12302d; border: 0; border-radius: 8px; padding: 0.4rem 0.8rem; font-weight: 600; cursor: pointer; }
+.toast button.link-dark { background: transparent; color: #bfd8d5; text-decoration: underline; }
+
+/* Lab 10 B4: update prompt, bottom right */
+.reload-prompt {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  background: #fff; border: 1px solid #c5cbd3; border-radius: var(--radius);
+  padding: 0.75rem 1rem; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  max-width: calc(100vw - 2rem);
+}
