@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 const EMPTY = { name: '', description: '', price: '', category: '', spiceLevel: 0, photoUrl: '' }
 
@@ -8,6 +9,8 @@ function MenuManager({ vendorId }) {
     const { data: menu } = useSubscription(subscribeToMenu, [vendorId, 3], []) //3 to pass as argument to subscribeToMenu in vendors.js
     const [values, setValues] = useState(EMPTY)
     const [error, setError] = useState('')
+    const [note, setNote] = useState('')
+    const online = useOnlineStatus()
     const handleChange = (e) => setValues((prev) => ({ ...prev, [e.target.name]: e.target.value}))
 
     async function handleAdd(e) {
@@ -16,6 +19,15 @@ function MenuManager({ vendorId }) {
         if (!values.name.trim() || !(price > 0))
             return setError('Name and a price above 0 are required.')
         setError('')
+        setNote('')
+        if (!online) {
+            const item = { ...values, name: values.name.trim(), price }
+            addMenuItem(vendorId, item, null).catch((err) => console.error('Not sent:', err))
+            setValues(EMPTY)
+            e.target.reset()
+            setNote('Saved on this device. It will sync when you are back online.')
+            return
+        }
         try { await addMenuItem(vendorId, { ...values, name: values.name.trim(), price, spiceLevel: Number(values.spiceLevel), }); setValues(EMPTY) }
         catch(err) { setError(err.message) }
     }
@@ -53,6 +65,7 @@ function MenuManager({ vendorId }) {
                     <option value={3}>3 - Extra spicy</option>
                 </select>
                 {error && <p className="field-error" role="alert">{error}</p>}
+                {note && <p className="pending-note" role="status">{note}</p>}
                 <button type="submit" className="btn">Add item</button>
             </form>
         </div>
