@@ -56,3 +56,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: I asked AI help to setup the CampusEats web app because it is a bit confusing. Also, I asked to debug why the installed mobile app showed Chrome's "You're offline" screen instead of CampusEats app shell. I also asked AI to help wire up "Mild food" manifest shortcut ('/vendor/2419134-MakanPagi?maxSpice=1') while keeping useLocalStorage and useAuth working. Lastly, asked how cache busting works ('campuseats-v1' > 'campuseats-v2') and to verify offline errors in DevTools.
 - What I kept, changed or rejected, and why: I bumped the service worker cache name from 'campuseats-v1' to 'campuseats-v2' so that activate event stale cached builds. I then update VendorPage.jsx to parse '?maxSpice' with 'useSearchParams()' and prioritize it over 'localStorage' (while clear it on manual slider drag).
 - One thing the AI got wrong and how I fixed it: -
+
+## Week 10
+- Tool(s): Gemini
+- What I asked for: I asked Gemini to help me to check if there is any error with my code for the switch campuseats from hand-written service worker to vite-plugin-pwa. Also, I asked where I should put the wiring public/chilli.svg into spice-level badge and filter.
+- What I kept, changed or rejected, and why: -
+- One thing the AI got wrong and how I fixed it: -
