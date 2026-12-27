@@ -7,7 +7,7 @@ function OfflineBanner() {
 
     return (
         <p className="offline-banner" role="status">
-            You are offline. Menus and orders are from your last visit. ne worders are
+            You are offline. Menus and orders are from your last visit. New orders are
             saved on this phone and sent when you reconnect.
         </p>
     )

@@ -12,5 +12,5 @@ function subscribe(callback) {
 }
 
 export function useOnlineStatus() {
-    return useSyncExternalStore(subscribe, () => navigator, () => true)
+    return useSyncExternalStore(subscribe, () => navigator.onLine, () => true)
 }
