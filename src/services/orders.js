@@ -4,7 +4,7 @@ import { db } from '../firebase.js'
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 //one order per vendor in the cart, all in single batch
-export async function placeOrders(user, cart, details) {
+export function placeOrders(user, cart, details) {
     const byVendor = new Map()
     for (const line of cart) {
         const lines = byVendor.get(line.item.vendorId) ?? []
@@ -27,7 +27,7 @@ export async function placeOrders(user, cart, details) {
             vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
         })
     }
-    await batch.commit()
+    return batch.commit()
 }
 
 export function subscribeToMyOrders(uid, onData, onError) {
@@ -63,4 +63,24 @@ export function changePickupTime(orderId, pickupTime) {
 //delete: remove whole doc
 export function cancelOrder(orderId) {
     return deleteDoc(doc(db, 'orders', orderId)) //as changePickupTime
+}
+
+function subscribeWhere(field, value, onData, onError) {
+    const q = query(collection(db, 'orders'), where(field, '==', value))
+    return onSnapshot(
+        q,
+        { includeMetadataChanges: true },
+        (s) =>
+            onData(
+                newestFirst(
+                    s.docs.map((d) => ({
+                        id: d.id,
+                        ...d.data(),
+                        pending: d.metadata.hasPendingWrites,
+                    })),
+                ),
+                s.metadata.fromCache,
+            ),
+            onError,
+    )
 }
