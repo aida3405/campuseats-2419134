@@ -21,3 +21,12 @@ If you are developing a production application, we recommend using TypeScript wi
 # Credit vendors:
 Vendors 2 : 2414362
 Vendors 3 : 2416264
+
+## Offline behaviour
+| Request | Handled by | Strategy | Why |
+|---|---|---|---|
+| App shell (HTML, JS, CSS) | Precache | Precache | Opens instantly, offline |
+| Page URLs (/, /vendor/:id) | navigateFallback | index.html | Deep links still boot the SPA shell offline instead of 404ing |
+| /__/auth/ (Google sign-in) | Denylist | Network only | Auth redirects/callbacks require live network handshake |
+| Menu photos (links) | menu-images | CacheFirst | Image rarely change, caching saves mobile data and works offline |
+| Firestore and Auth | Not the worker | (Week 11) | Real-time/auth traffic stays out of Workbox, Firestore offline cache is enabled in Week 11 |
