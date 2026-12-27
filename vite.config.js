@@ -31,6 +31,8 @@ export default defineConfig({
       workbox: {
         //precache every built file, including the lazy pages ( Dashboard, Admin)
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/__\//],
       }
     })
   ],
