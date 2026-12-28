@@ -105,7 +105,7 @@ export default function VendorPage() {
                         uid={user.uid}
                         maxSpice={activeMaxSpice}
                         urlMaxSpice={urlMaxSpice}
-                        onChangeMaxSpice={setUserMaxSpice}
+                        onChangeMaxSpice={handleSpiceChange}
                         />
                 ) : (
                 <input

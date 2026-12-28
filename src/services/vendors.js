@@ -1,6 +1,7 @@
 import { collection, doc, onSnapshot, query, where, addDoc, setDoc, updateDoc, 
     deleteDoc, writeBatch, serverTimestamp } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { filterByMaxSpice } from '../features.js'
 
 const list = (s) => s.docs.map((d) => ({ id: d.id, ...d.data() }))
 
@@ -49,19 +50,23 @@ export const setVendorOpen = (vendorId, isOpen) => updateDoc(doc(db, 'vendors', 
 //menus are subcollection: vendors/{vendorId}/menu/{itemId}
 export function subscribeToMenu(vendorId, maxSpice, onData, onError) {
     const menuRef = collection(db, 'vendors', vendorId, 'menu')
-    const q = query(menuRef, where('spiceLevel', '<=', Number(maxSpice ?? 3)))
-
-    // TODO 1: copy subscribeToVendors, but listen to collection(db, 'vendors', vendorId, 'menu')
-    // Hint: map each doc to ({ id: d.id, vendorId, ...d.data() }) so the cart knows the vendor.
     return onSnapshot(
-        q, (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
+        menuRef, { includeMetadataChanges: true},
+        (snapshot) => {
+            const items = snapshot.docs.map((d) => ({ 
+                id: d.id, vendorId, ...d.data(),
+                pending: d.metadata.hasPendingWrites,
+            }))
+            onData(filterByMaxSpice(items, maxSpice ?? 3))
+        },
         onError,
     )
 }
 
 export async function addMenuItem(vendorId, item) {
     const ref = doc(collection(db, 'vendors', vendorId, 'menu'))
-    await setDoc(ref, { ...item, photoUrl: item.photoUrl || null, available: true })
+    await setDoc(ref, { ...item, spiceLevel: Number(item.spiceLevel ?? 0),
+        photoUrl: item.photoUrl || null, available: true })
 }
 
 export const setItemAvailable = (vendorId, itemId, available) =>
@@ -76,7 +81,9 @@ export async function seedDemoData(vendors) {
     for (const { menu, id, ...vendor } of vendors) {
         batch.set(doc(db, 'vendors', id),{ ...vendor, approved: true, ownerUid: null })
         for (const { id: itemId, ...item } of menu) {
-            batch.set(doc(db, 'vendors', id, 'menu', itemId), item)
+            batch.set(doc(db, 'vendors', id, 'menu', itemId), {
+                ...item, spiceLevel: Number(item.spiceLevel ?? 0)
+            })
         }
     }
     await batch.commit()
