@@ -30,3 +30,10 @@ Vendors 3 : 2416264
 | /__/auth/ (Google sign-in) | Denylist | Network only | Auth redirects/callbacks require live network handshake |
 | Menu photos (links) | menu-images | CacheFirst | Image rarely change, caching saves mobile data and works offline |
 | Firestore and Auth | Not the worker | (Week 11) | Real-time/auth traffic stays out of Workbox, Firestore offline cache is enabled in Week 11 |
+
+## Offline checklist
+- [ ] Visit home and one vendor online, go offline, reload: menus show
+- [ ] Place an order offline: the cart empties and "Waiting to send" shows
+- [ ] Reconnect: the label disappears and the order is in the Firestore console
+- [ ] Offline, Log in and Register are disabled with a message
+- [ ] Vendor adds a menu item offline: it syncs when back online
