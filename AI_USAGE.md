@@ -62,3 +62,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: I asked Gemini to help me to check if there is any error with my code for the switch campuseats from hand-written service worker to vite-plugin-pwa. Also, I asked where I should put the wiring public/chilli.svg into spice-level badge and filter.
 - What I kept, changed or rejected, and why: -
 - One thing the AI got wrong and how I fixed it: -
+
+## Week 11
+- Tool(s): Gemini
+- What I asked for: I asked AI to check any mismatches code with labs files, how to test offline the code on a laptop and phone. I also asked to help with fixing offline menu loading and B6 spice-level filtering.
+- What I kept, changed or rejected, and why: -
+- One thing the AI got wrong and how I fixed it: -
