@@ -21,7 +21,9 @@ function MenuManager({ vendorId }) {
         setError('')
         setNote('')
         if (!online) {
-            const item = { ...values, name: values.name.trim(), price }
+            const item = { ...values, name: values.name.trim(), price,
+                spiceLevel: Number(values.spiceLevel ?? 0)
+             }
             addMenuItem(vendorId, item, null).catch((err) => console.error('Not sent:', err))
             setValues(EMPTY)
             e.target.reset()

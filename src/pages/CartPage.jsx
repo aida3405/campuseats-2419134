@@ -6,7 +6,6 @@ import { placeOrders } from '../services/orders.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
 import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
-import { clear } from '@testing-library/user-event/dist/cjs/utility/clear.js'
  
 function CartPage() {
   const { cart, changeQty, removeFromCart, clearCart, total } = useCart()

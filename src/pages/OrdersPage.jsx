@@ -25,7 +25,7 @@ export default function OrdersPage() {
     return (
         <div>
             <h2>Your Orders</h2>
-            {fromCache && <p className="cache-not">Saved copy from your last connection.</p>}
+            {fromCache && <p className="cache-note">Saved copy from your last connection.</p>}
             <ul className="order-list">
                 {orders.map((order) => (
                     <li key={order.id} className="card">

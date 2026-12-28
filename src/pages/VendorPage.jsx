@@ -77,7 +77,7 @@ export default function VendorPage() {
         return (
             <div className="box">
                 <h2>Vendor not found</h2>
-                <p>The vendor you are lookin for does not exist.</p>
+                <p>The vendor you are looking for does not exist.</p>
                 <Link to="/">Back to Vendors</Link>
             </div>
         )
